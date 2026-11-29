@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Unefistica</title>
+    
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="encabezado-titulo">
+        <h1>Calculadora Unefística</h1>
+    </header>
+
+    <main>
+        <div class="disposicion-libre">
+            
+            <div class="seccion-logo">
+                <img src="https://i.ibb.co/NdzP34tW/Whats-App-Image-2026-11-14-at-5-04-37-PM.jpg" alt="Fuikiti">
+            </div>
+
+            <div class="seccion-calculadora">
+                <div class="input-grupo">
+                    <label for="num1">Número 1:</label>
+                    <input type="number" step="any" id="num1" class="campo-numero activo-input" placeholder="Ingresa el primer número">
+                </div>
+
+                <div class="input-grupo">
+                    <label for="num2">Número 2:</label>
+                    <input type="number" step="any" id="num2" class="campo-numero" placeholder="Ingresa el segundo número">
+                </div>
+
+                <div class="operaciones-grupo">
+                    <button type="button" id="btn-suma" class="btn-op">+</button>
+                    <button type="button" id="btn-resta" class="btn-op">-</button>
+                    <button type="button" id="btn-mult" class="btn-op">×</button>
+                    <button type="button" id="btn-div" class="btn-op">÷</button>
+                </div>
+
+                <div class="teclado-numerico">
+                    <button type="button" id="btn-7" class="btn-tecla">7</button>
+                    <button type="button" id="btn-8" class="btn-tecla">8</button>
+                    <button type="button" id="btn-9" class="btn-tecla">9</button>
+                    <button type="button" id="btn-borrar" class="btn-tecla btn-borrar">⌫</button>
+
+                    <button type="button" id="btn-4" class="btn-tecla">4</button>
+                    <button type="button" id="btn-5" class="btn-tecla">5</button>
+                    <button type="button" id="btn-6" class="btn-tecla">6</button>
+                    <button type="button" id="btn-limpiar" class="btn-tecla btn-limpiar">C</button>
+
+                    <button type="button" id="btn-1" class="btn-tecla">1</button>
+                    <button type="button" id="btn-2" class="btn-tecla">2</button>
+                    <button type="button" id="btn-3" class="btn-tecla">3</button>
+                    <button type="button" id="btn-punto" class="btn-tecla">.</button>
+
+                    <button type="button" id="btn-0" class="btn-tecla tecla-cero">0</button>
+                </div>
+
+                <div class="resultado-box">
+                    Resultado: <span id="resultado">0</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <h3>Integrantes del Grupo:</h3>
+        <ul class="lista-integrantes">
+            <li>Moisés España</li>
+            <li>Diosvel Duran</li>
+            <li>Luis Rivero</li>
+            <li>Omizaid Marrero</li>
+        </ul>
+    </footer>
+
+    <script type="py" src="main.py"></script>
+
+    <script>
+        const campos = document.querySelectorAll(".campo-numero");
+        let casillaActiva = document.querySelector("#num1");
+
+        campos.forEach((campo) => {
+            campo.addEventListener("focus", () => {
+                campos.forEach((c) => c.classList.remove("activo-input"));
+                campo.classList.add("activo-input");
+                casillaActiva = campo;
+            });
+        });
+
+        window.obtenerCasillaActiva = () => casillaActiva;
+    </script>
+
+</body>
+</html>
