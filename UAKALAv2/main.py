@@ -7,37 +7,37 @@ for digito in ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]:
     boton_num = document.querySelector(f"#btn-{digito}")
 
     def al_pulsar_digito(event, d=digito):
-        campo = window.obtenerCasillaActiva()
-        if campo is None:
-            campo = document.querySelector("#num1")
-        valor = campo.value or ""
-        campo.value = valor + d
-        campo.focus()
+        guasacaca = window.obtenerCasillaActiva()
+        if guasacaca is None:
+            guasacaca = document.querySelector("#num1")
+        valor = guasacaca.value or ""
+        guasacaca.value = valor + d
+        guasacaca.focus()
 
     proxy_num = create_proxy(al_pulsar_digito)
     proxies_activos.append(proxy_num)
     boton_num.addEventListener("click", proxy_num)
 
 def al_pulsar_punto(event):
-    campo = window.obtenerCasillaActiva()
-    if campo is None:
-        campo = document.querySelector("#num1")
-    valor = campo.value or ""
+    guasacaca = window.obtenerCasillaActiva()
+    if guasacaca is None:
+        guasacaca = document.querySelector("#num1")
+    valor = guasacaca.value or ""
     if "." not in valor:
-        campo.value = valor + "."
-        campo.focus()
+        guasacaca.value = valor + "."
+        guasacaca.focus()
 
 proxy_punto = create_proxy(al_pulsar_punto)
 proxies_activos.append(proxy_punto)
 document.querySelector("#btn-punto").addEventListener("click", proxy_punto)
 
 def al_borrar_uno(event):
-    campo = window.obtenerCasillaActiva()
-    if campo is None:
-        campo = document.querySelector("#num1")
-    valor = campo.value or ""
-    campo.value = valor[:-1]
-    campo.focus()
+    guasacaca = window.obtenerCasillaActiva()
+    if guasacaca is None:
+        guasacaca = document.querySelector("#num1")
+    valor = guasacaca.value or ""
+    guasacaca.value = valor[:-1]
+    guasacaca.focus()
 
 proxy_borrar = create_proxy(al_borrar_uno)
 proxies_activos.append(proxy_borrar)
@@ -73,7 +73,7 @@ for simbolo, op in [("suma", "+"), ("resta", "-"), ("mult", "*"), ("div", "/")]:
                 calculo = n1 * n2
             elif operador == "/":
                 if n2 == 0:
-                    document.querySelector("#resultado").innerText = "Error: no se puede dividir entre cero"
+                    document.querySelector("#resultado").innerText = "Error: PROHIBIDO dividir por cero, animal >:u"
                     return
                 calculo = n1 / n2
 

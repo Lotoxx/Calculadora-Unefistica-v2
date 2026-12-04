@@ -46,8 +46,7 @@
                     <button type="button" id="btn-9" class="btn-tecla">9</button>
                     <button type="button" id="btn-borrar" class="btn-tecla btn-borrar">⌫</button>
 
-                    <button type="button" id="btn-4" class="btn-tecla">4</button>
-                    <button type="button" id="btn-5" class="btn-tecla">5</button>
+                    <button type="button" id="btn-4" class="btn-tecla">4</button>                    <button type="button" id="btn-5" class="btn-tecla">5</button>
                     <button type="button" id="btn-6" class="btn-tecla">6</button>
                     <button type="button" id="btn-limpiar" class="btn-tecla btn-limpiar">C</button>
 
@@ -67,7 +66,8 @@
         </div>
     </main>
 
-    <footer>
+    <footer class="footer-plegable">
+        <div class="flecha-footer" aria-label="Mostrar integrantes">▲</div>
         <h3>Integrantes del Grupo:</h3>
         <ul class="lista-integrantes">
             <li>Moisés España</li>
@@ -76,6 +76,8 @@
             <li>Omizaid Marrero</li>
         </ul>
     </footer>
+   
+    <!-- DILE QUE YO SOY EL QUE TE QUIEREEEEE -->
 
     <script type="py" src="main.py"></script>
 
@@ -83,11 +85,11 @@
         const campos = document.querySelectorAll(".campo-numero");
         let casillaActiva = document.querySelector("#num1");
 
-        campos.forEach((campo) => {
-            campo.addEventListener("focus", () => {
+        campos.forEach((merequetengue) => {
+            merequetengue.addEventListener("focus", () => {
                 campos.forEach((c) => c.classList.remove("activo-input"));
-                campo.classList.add("activo-input");
-                casillaActiva = campo;
+                merequetengue.classList.add("activo-input");
+                casillaActiva = merequetengue;
             });
         });
 
